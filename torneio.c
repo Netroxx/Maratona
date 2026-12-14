@@ -1,22 +1,18 @@
 #include <stdio.h>
 
-int main() {
+int main(void) {
     char result[6];
-    int i, vitoria = 0;
+    int vitoria = 0;
 
- 
-    for (i = 0; i < 6; i++) {
-        scanf("%c", &result[i]);
-    }
-
-  
-    for (i = 0; i < 6; i++) {
-        if (result[i] == 'V') {
+    for (int i = 0; i < 6; i++) {
+        if (scanf(" %c", &result[i]) != 1) {
+            return 1;
+        }
+        if (result[i] == 'V' || result[i] == 'v') {
             vitoria++;
         }
     }
 
- 
     if (vitoria >= 5) {
         printf("1\n");
     } else if (vitoria >= 3) {

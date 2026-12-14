@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maratona Studio — Visualizador &amp; Simulador OBI</title>
+  <meta name="description" content="Interface interativa com simuladores visuais, análise de código em C e bateria de testes para os desafios da Maratona de Programação / OBI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Maratona Studio</span>
+          <span class="brand-sub">OBI &amp; Programação Competitiva</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" id="global-progress" title="Problemas com bateria de testes validada">
+          <span class="progress-dot"></span>
+          <span id="progress-text">0/3 validados</span>
+        </div>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Netroxx/Maratona" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">Coleção Interativa em C &amp; Web</div>
+      <h1>Explore e simule os desafios da <span class="gradient-text">Maratona OBI</span></h1>
+      <p class="hero-desc">
+        Teste cada algoritmo visualmente em tempo real, inspecione o código-fonte em C com correções documentadas e valide sua solução contra casos oficiais e de borda.
+      </p>
+    </section>
+
+    <!-- Problem Cards -->
+    <section class="problem-grid" aria-label="Seleção de desafios">
+      <button class="problem-card active" data-problem="ogro" type="button">
+        <div class="card-top">
+          <div class="card-icon card-icon-ogro" aria-hidden="true">🖐️</div>
+          <span class="status-badge" id="status-ogro">Pendente</span>
+        </div>
+        <h3>Ogro</h3>
+        <p>Representação de números de 0 a 10 usando os dedos das duas mãos.</p>
+        <div class="card-meta">
+          <span class="tag">OBI 2021 · F1</span>
+          <span class="tag tag-mono">O(1)</span>
+          <span class="tag">Ogro.c</span>
+        </div>
+      </button>
+
+      <button class="problem-card" data-problem="robo" type="button">
+        <div class="card-top">
+          <div class="card-icon card-icon-robo" aria-hidden="true">🤖</div>
+          <span class="status-badge" id="status-robo">Pendente</span>
+        </div>
+        <h3>Robô</h3>
+        <p>Navegação em grade de ladrilhos pretos até encontrar o ponto final do trajeto.</p>
+        <div class="card-meta">
+          <span class="tag">OBI 2013 · F1</span>
+          <span class="tag tag-mono">O(L × C)</span>
+          <span class="tag">Robo.c</span>
+        </div>
+      </button>
+
+      <button class="problem-card" data-problem="torneio" type="button">
+        <div class="card-top">
+          <div class="card-icon card-icon-torneio" aria-hidden="true">🎾</div>
+          <span class="status-badge" id="status-torneio">Pendente</span>
+        </div>
+        <h3>Torneio de Tênis</h3>
+        <p>Classificação de atletas em grupos de treinamento com base em 6 partidas.</p>
+        <div class="card-meta">
+          <span class="tag">OBI 2021 · F1</span>
+          <span class="tag tag-mono">O(1)</span>
+          <span class="tag">torneio.c</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Workspace Panel -->
+    <section class="workspace" aria-live="polite">
+      <div class="workspace-header">
+        <div>
+          <div class="workspace-kicker" id="ws-kicker">OBI 2021 · Fase 1 · Nível Júnior</div>
+          <h2 id="ws-title">Ogro — Contagem com as Mãos</h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="simulator" role="tab" aria-selected="true" type="button">
+            Simulador Visual
+          </button>
+          <button class="tab" data-tab="code" role="tab" aria-selected="false" type="button">
+            Código em C
+          </button>
+          <button class="tab" data-tab="tests" role="tab" aria-selected="false" type="button">
+            Testes &amp; Runner
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SIMULATORS -->
+      <div class="tab-panel active" id="panel-simulator" role="tabpanel">
+        <!-- OGRO SIMULATOR -->
+        <div class="sim-view active" id="sim-ogro">
+          <div class="sim-layout">
+            <div class="sim-stage">
+              <div class="stage-header">
+                <span class="stage-label">Mãos do Ogro</span>
+                <div class="stage-actions">
+                  <button class="btn btn-secondary btn-sm" id="ogro-quiz-btn" type="button">Modo Quiz</button>
+                  <button class="btn btn-ghost btn-sm" id="ogro-random-btn" type="button">Aleatório</button>
+                </div>
+              </div>
+
+              <div class="ogro-quiz-banner hidden" id="ogro-quiz-banner">
+                <span>🎯 <strong>Desafio:</strong> Qual número o Ogro está mostrando?</span>
+                <div class="quiz-options" id="ogro-quiz-options"></div>
+                <span class="quiz-feedback" id="ogro-quiz-feedback"></span>
+              </div>
+
+              <div class="hands-stage">
+                <div class="hand-card">
+                  <div class="hand-title">Mão Esquerda</div>
+                  <div class="fingers-visual" id="ogro-left-fingers" aria-label="Dedos da mão esquerda"></div>
+                  <div class="hand-count" id="ogro-left-count">3 dedos</div>
+                </div>
+                <div class="hand-divider" aria-hidden="true">+</div>
+                <div class="hand-card">
+                  <div class="hand-title">Mão Direita</div>
+                  <div class="fingers-visual" id="ogro-right-fingers" aria-label="Dedos da mão direita"></div>
+                  <div class="hand-count" id="ogro-right-count">0 dedos (*)</div>
+                </div>
+              </div>
+
+              <div class="ogro-controls">
+                <div class="slider-row">
+                  <label for="ogro-range">Número <strong>N</strong>:</label>
+                  <input type="range" id="ogro-range" min="0" max="10" value="3" />
+                  <span class="value-pill" id="ogro-value-display">3</span>
+                </div>
+                <div class="quick-numbers" id="ogro-quick-numbers" aria-label="Seleção rápida de 0 a 10"></div>
+              </div>
+            </div>
+
+            <aside class="sim-sidebar">
+              <div class="info-box">
+                <h4>Saída Padrão (stdout)</h4>
+                <div class="io-preview">
+                  <pre id="ogro-stdout">III
+*</pre>
+                  <button class="copy-mini" data-copy-target="ogro-stdout" type="button">Copiar</button>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <h4>Rastreamento da Lógica</h4>
+                <ul class="logic-steps" id="ogro-logic-steps">
+                  <li data-branch="zero"><code>N == 0</code> → imprime <code>*</code> e <code>*</code></li>
+                  <li data-branch="le5"><code>1 ≤ N ≤ 5</code> → imprime <code>N</code> vezes <code>I</code>, depois <code>*</code></li>
+                  <li data-branch="gt5"><code>N &gt; 5</code> → imprime <code>IIIII</code>, depois <code>N - 5</code> vezes <code>I</code></li>
+                </ul>
+              </div>
+
+              <div class="info-box">
+                <h4>Enunciado Resumido</h4>
+                <p class="muted-text">
+                  Dado um inteiro <code>0 ≤ N ≤ 10</code>, exiba em duas linhas a quantidade de dedos levantados em cada mão usando <code>I</code> para cada dedo ou <code>*</code> quando a mão estiver fechada.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ROBO SIMULATOR -->
+        <div class="sim-view" id="sim-robo">
+          <div class="sim-layout sim-layout-wide">
+            <div class="sim-stage">
+              <div class="stage-header">
+                <span class="stage-label">Salão de Ladrilhos (clique para desenhar)</span>
+                <div class="stage-actions">
+                  <select id="robo-preset" class="select-input" aria-label="Carregar mapa de exemplo">
+                    <option value="obi">Exemplo OBI (5×6)</option>
+                    <option value="spiral">Espiral (6×6)</option>
+                    <option value="zigzag">Zigue-Zague (5×7)</option>
+                    <option value="single">Ponto Único (4×4)</option>
+                  </select>
+                  <button class="btn btn-ghost btn-sm" id="robo-clear-btn" type="button">Limpar</button>
+                </div>
+              </div>
+
+              <div class="robo-toolbar">
+                <div class="tool-group">
+                  <button class="tool-chip active" data-tool="toggle" type="button">⬛ Pintar Ladrilho</button>
+                  <button class="tool-chip" data-tool="start" type="button">📍 Definir Início (A, B)</button>
+                </div>
+                <div class="tool-group">
+                  <label class="inline-label">L: <input type="number" id="robo-rows" min="2" max="10" value="5" class="num-input" /></label>
+                  <label class="inline-label">C: <input type="number" id="robo-cols" min="2" max="10" value="6" class="num-input" /></label>
+                </div>
+              </div>
+
+              <div class="robo-grid-wrap">
+                <div class="robo-grid" id="robo-grid" role="grid" aria-label="Grade de ladrilhos do robô"></div>
+              </div>
+
+              <div class="playback-bar">
+                <button class="btn btn-primary btn-sm" id="robo-play-btn" type="button">▶ Simular</button>
+                <button class="btn btn-secondary btn-sm" id="robo-step-btn" type="button">⏭ Passo</button>
+                <button class="btn btn-ghost btn-sm" id="robo-reset-btn" type="button">↺ Reiniciar</button>
+                <label class="speed-control">
+                  Velocidade
+                  <input type="range" id="robo-speed" min="100" max="800" step="50" value="320" />
+                </label>
+              </div>
+            </div>
+
+            <aside class="sim-sidebar">
+              <div class="info-box">
+                <h4>Telemetria do Robô</h4>
+                <div class="telemetry-grid">
+                  <div class="telemetry-item">
+                    <span class="t-label">Início (A, B)</span>
+                    <span class="t-val" id="robo-start-pos">(1, 2)</span>
+                  </div>
+                  <div class="telemetry-item">
+                    <span class="t-label">Posição Atual</span>
+                    <span class="t-val highlight" id="robo-cur-pos">(1, 2)</span>
+                  </div>
+                  <div class="telemetry-item">
+                    <span class="t-label">Passos</span>
+                    <span class="t-val" id="robo-steps-count">0</span>
+                  </div>
+                  <div class="telemetry-item">
+                    <span class="t-label">Saída Final</span>
+                    <span class="t-val success" id="robo-final-out">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <h4>Entrada OBI Gerada (stdin)</h4>
+                <div class="io-preview">
+                  <pre id="robo-stdin-preview"></pre>
+                  <button class="copy-mini" data-copy-target="robo-stdin-preview" type="button">Copiar</button>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <h4>Legenda</h4>
+                <div class="legend-list">
+                  <span><i class="swatch swatch-white"></i> 0 — Ladrilho branco</span>
+                  <span><i class="swatch swatch-black"></i> 1 — Ladrilho preto</span>
+                  <span><i class="swatch swatch-visited"></i> Visitado pelo robô</span>
+                  <span><i class="swatch swatch-robot"></i> Posição atual</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- TORNEIO SIMULATOR -->
+        <div class="sim-view" id="sim-torneio">
+          <div class="sim-layout">
+            <div class="sim-stage">
+              <div class="stage-header">
+                <span class="stage-label">Placar das 6 Partidas (clique para alternar V / P)</span>
+                <div class="stage-actions">
+                  <button class="btn btn-secondary btn-sm" id="torneio-random-btn" type="button">Simular Aleatório</button>
+                  <button class="btn btn-ghost btn-sm" id="torneio-reset-btn" type="button">Zerar</button>
+                </div>
+              </div>
+
+              <div class="matches-grid" id="torneio-matches"></div>
+
+              <div class="preset-pills">
+                <span class="muted-label">Cenários rápidos:</span>
+                <button class="pill-btn" data-torneio-preset="VVVVVV" type="button">6V (Grupo 1)</button>
+                <button class="pill-btn" data-torneio-preset="VVPVVV" type="button">5V (Grupo 1)</button>
+                <button class="pill-btn" data-torneio-preset="VVVPPP" type="button">3V (Grupo 2)</button>
+                <button class="pill-btn" data-torneio-preset="VPPPPP" type="button">1V (Grupo 3)</button>
+                <button class="pill-btn" data-torneio-preset="PPPPPP" type="button">0V (Eliminado)</button>
+              </div>
+
+              <div class="classification-card" id="torneio-result-card">
+                <div class="class-badge" id="torneio-group-badge">Grupo 2</div>
+                <div class="class-details">
+                  <h4 id="torneio-result-title">Classificado para o Grupo 2</h4>
+                  <p id="torneio-result-desc">Com 3 ou 4 vitórias, o jogador integra o segundo nível de treinamento.</p>
+                </div>
+                <div class="winrate-box">
+                  <span class="winrate-num" id="torneio-winrate">50%</span>
+                  <span class="winrate-sub" id="torneio-score-sub">3V · 3P</span>
+                </div>
+              </div>
+
+              <div class="tier-bar">
+                <div class="tier-step" data-tier="-1">0V<span>-1</span></div>
+                <div class="tier-step" data-tier="3">1–2V<span>Grupo 3</span></div>
+                <div class="tier-step" data-tier="2">3–4V<span>Grupo 2</span></div>
+                <div class="tier-step" data-tier="1">5–6V<span>Grupo 1</span></div>
+              </div>
+            </div>
+
+            <aside class="sim-sidebar">
+              <div class="info-box">
+                <h4>Entrada &amp; Saída (OBI)</h4>
+                <div class="io-split">
+                  <div>
+                    <span class="mini-label">stdin</span>
+                    <div class="io-preview">
+                      <pre id="torneio-stdin">V
+V
+P
+P
+P
+V</pre>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="mini-label">stdout</span>
+                    <div class="io-preview">
+                      <pre id="torneio-stdout">2</pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <h4>Regras de Classificação</h4>
+                <ul class="rules-list">
+                  <li><strong>5 ou 6 vitórias</strong> → Grupo <code>1</code></li>
+                  <li><strong>3 ou 4 vitórias</strong> → Grupo <code>2</code></li>
+                  <li><strong>1 ou 2 vitórias</strong> → Grupo <code>3</code></li>
+                  <li><strong>0 vitórias</strong> → Eliminado (<code>-1</code>)</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CODE & ANALYSIS -->
+      <div class="tab-panel" id="panel-code" role="tabpanel">
+        <div class="code-layout">
+          <div class="code-card">
+            <div class="code-header">
+              <div class="code-file-info">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="code-filename" id="code-filename">Ogro.c</span>
+              </div>
+              <div class="code-actions">
+                <button class="btn btn-ghost btn-sm" id="copy-code-btn" type="button">Copiar Código</button>
+                <button class="btn btn-secondary btn-sm" id="download-code-btn" type="button">Baixar .c</button>
+              </div>
+            </div>
+            <pre class="code-block"><code id="code-content"></code></pre>
+          </div>
+
+          <aside class="analysis-sidebar">
+            <div class="info-box">
+              <h4>Complexidade</h4>
+              <div class="complexity-grid">
+                <div class="comp-pill">
+                  <span>Tempo</span>
+                  <strong id="comp-time">O(1)</strong>
+                </div>
+                <div class="comp-pill">
+                  <span>Espaço</span>
+                  <strong id="comp-space">O(1)</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <h4>Melhorias Aplicadas no Código C</h4>
+              <ul class="fixes-list" id="code-fixes-list"></ul>
+            </div>
+
+            <div class="info-box">
+              <h4>Como Compilar Localmente</h4>
+              <div class="io-preview">
+                <pre id="compile-cmd">gcc Ogro.c -o ogro &amp;&amp; ./ogro</pre>
+                <button class="copy-mini" data-copy-target="compile-cmd" type="button">Copiar</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 3: TEST SUITE & CUSTOM RUNNER -->
+      <div class="tab-panel" id="panel-tests" role="tabpanel">
+        <div class="tests-layout">
+          <div class="tests-suite-box">
+            <div class="stage-header">
+              <div>
+                <span class="stage-label">Casos de Teste Oficiais &amp; Casos de Borda</span>
+                <p class="muted-text small-margin" id="test-summary-text">Clique em executar para validar a lógica do desafio.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="run-tests-btn" type="button">▶ Executar Todos</button>
+            </div>
+            <div class="test-list" id="test-list"></div>
+          </div>
+
+          <div class="custom-runner-box">
+            <div class="stage-header">
+              <span class="stage-label">Runner Personalizado (stdin → stdout)</span>
+              <button class="btn btn-secondary btn-sm" id="run-custom-btn" type="button">Executar Entrada</button>
+            </div>
+            <label class="mini-label" for="custom-stdin">Entrada (stdin)</label>
+            <textarea id="custom-stdin" class="code-textarea" rows="7" spellcheck="false" placeholder="Cole sua entrada aqui..."></textarea>
+            <label class="mini-label" for="custom-stdout">Saída (stdout)</label>
+            <pre id="custom-stdout" class="custom-output-pre">Aguardando execução...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Maratona Studio · Desafios da OBI em C com visualização interativa</span>
+      <span>Feito para <a href="https://github.com/Netroxx/Maratona" target="_blank" rel="noopener noreferrer">Netroxx/Maratona</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
